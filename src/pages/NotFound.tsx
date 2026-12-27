@@ -42,7 +42,11 @@ const NotFound = () => {
 
           {/* Description */}
           <p className="text-muted-foreground font-mono mb-8 leading-relaxed">
-            Ce dossier a été <span className="redacted">██████████</span> par les autorités compétentes. 
+            Ce dossier a été{' '}
+            <Link to="/page-blanche" aria-label="Passage censuré" className="redacted transition-opacity hover:opacity-70">
+              ██████████
+            </Link>{' '}
+            par les autorités compétentes. 
             L'accès à cette information est <span className="text-classified font-bold">CLASSIFIÉ</span>.
           </p>
 

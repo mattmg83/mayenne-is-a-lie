@@ -173,6 +173,17 @@ const BlogPost = () => {
                       />
                     );
                   },
+                  a: ({href, children}) => {
+                    if (href === '/page-blanche') {
+                      return (
+                        <Link to={href} aria-label="Passage censuré" className="text-inherit no-underline hover:text-classified">
+                          {children}
+                        </Link>
+                      );
+                    }
+
+                    return <a href={href}>{children}</a>;
+                  },
                   ul: ({children}) => <ul className="list-disc list-inside space-y-2 text-muted-foreground mb-4">{children}</ul>,
                   ol: ({children}) => <ol className="list-decimal list-inside space-y-2 text-muted-foreground mb-4">{children}</ol>,
                   li: ({children}) => <li className="text-muted-foreground">{children}</li>
