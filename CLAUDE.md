@@ -66,7 +66,15 @@ Rules:
 
 ### Routing
 
-`src/App.tsx` defines all routes with `react-router-dom`'s `BrowserRouter`: `/`, `/blog`, `/blog/tag/:tag`, `/blog/:slug`, `/about`, and a catch-all `NotFound`. New routes must be added above the catch-all `*` route (there's a comment marking this in the file).
+`src/App.tsx` defines all routes with `react-router-dom`'s `BrowserRouter`: `/`, `/blog`, `/blog/tag/:tag`, `/blog/:slug`, `/about`, `/page-blanche` (hidden game, see below), and a catch-all `NotFound`. New routes must be added above the catch-all `*` route (there's a comment marking this in the file).
+
+### Hidden game (`/page-blanche`)
+
+"Opération Page Blanche" is a French-only tower defense easter egg. It is lazy-loaded, absent from the navigation, and reached through a clickable redaction on the 404 page and another at the end of the `mk-mayenne` post.
+
+- `src/game/engine.ts` is the simulation: fixed timestep, no React or DOM. `map.ts` holds the lanes and tower posts, `content.ts` the balance values and French text, `render.ts` the canvas drawing. `src/pages/PageBlanche.tsx` is the UI and animation loop.
+- Towers and enemies link to posts by slug in `content.ts`. Nothing validates those slugs at build time, so update them when renaming a post.
+- After changing balance values or the map, run `npx tsx scripts/simulateGame.ts`: it reports misplaced posts and the win rate of several scripted strategies.
 
 ### Blog search/filter (`src/pages/Blog.tsx`)
 

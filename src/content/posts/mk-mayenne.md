@@ -48,4 +48,4 @@ Le projet MK-MAYENNE prouve que le contrôle mental de masse n'est pas de la sci
 
 **[PROGRAMME TOUJOURS ACTIF]**
 
-*Les chercheurs ayant révélé ces informations ont depuis ████████████████*
+*Les chercheurs ayant révélé ces informations ont depuis [████████████████](/page-blanche)*

@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,6 +10,9 @@ import BlogPost from "./pages/BlogPost";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 import './i18n'; // Initialize i18n
+
+// Loaded on demand so that the game code stays out of the main bundle.
+const PageBlanche = lazy(() => import("./pages/PageBlanche"));
 
 const queryClient = new QueryClient();
 
@@ -24,6 +28,14 @@ const App = () => (
           <Route path="/blog/tag/:tag" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/about" element={<About />} />
+          <Route
+            path="/page-blanche"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-background" />}>
+                <PageBlanche />
+              </Suspense>
+            }
+          />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
